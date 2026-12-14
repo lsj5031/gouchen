@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/gc"]
+
+# The bundled C is built at -O0 in a debug build by default, which makes the
+# vector scan and the FTS about 1.5x slower. Optimise just those two crates.
+[profile.dev.package.sqlite-vec]
+opt-level = 3
+
+# SHA-256 is used on every export file, up to 800 MB. A debug build of it runs
+# at about 30 MB/s; optimised it is an order of magnitude faster.
+[profile.dev.package.sha2]
+opt-level = 3

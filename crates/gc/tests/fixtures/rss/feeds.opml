@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+    <opml version="2.0">
+        <body>
+            <outline text="All">
+                <outline title="Simons Foundation | Articles" text="Simons Foundation | Articles" xmlUrl="https://a-tiger-by-the-tail.vercel.app/simonsfoundation/articles" htmlUrl="https://www.simonsfoundation.org/news/articles"></outline>
+                <outline title="World Archaeology" text="World Archaeology" xmlUrl="https://www.world-archaeology.com/feed/" htmlUrl="https://www.world-archaeology.com"></outline>
+            </outline>
+            <outline text="IT.数码">
+                <outline title="Hacker News" text="Hacker News" xmlUrl="https://news.ycombinator.com/rss" htmlUrl="https://news.ycombinator.com/"></outline>
+                <outline title="InfoQ" text="InfoQ" xmlUrl="https://feed.infoq.com" htmlUrl="https://www.infoq.com"></outline>
+                <outline title="Simons Foundation | What We&#39;re Reading" text="Simons Foundation | What We&#39;re Reading" xmlUrl="https://a-tiger-by-the-tail.vercel.app/simonsfoundation/recommend" htmlUrl="https://www.simonsfoundation.org/news/what-were-reading"></outline>
+                <outline title="Smashing Magazine" text="Smashing Magazine" xmlUrl="https://www.smashingmagazine.com/feed/" htmlUrl="https://www.smashingmagazine.com/articles/"></outline>
+            </outline>
+            <outline text="NSFW">
+                <outline title="AV No.1 Blog" text="AV No.1 Blog" xmlUrl="http://feeds.feedburner.com/avnoone" htmlUrl="http://www.playno1.com/portal.php?mod=list&amp;catid=1"></outline>
+            </outline>
+            <outline text="New zealand">
+                <outline title="Kiwiblog" text="Kiwiblog" xmlUrl="https://www.kiwiblog.co.nz/feed" htmlUrl="https://www.kiwiblog.co.nz"></outline>
+            </outline>
+            <outline text="Politics">
+                <outline title="Cafe HayekCafe Hayek - where orders emerge - Article Feed" text="Cafe HayekCafe Hayek - where orders emerge - Article Feed" xmlUrl="https://feeds.feedburner.com/CafeHayek" htmlUrl="https://cafehayek.com"></outline>
+                <outline title="Carnegie Endowment for International Peace - Carnegie Publications" text="Carnegie Endowment for International Peace - Carnegie Publications" xmlUrl="https://carnegieendowment.org/rss/solr/" htmlUrl="https://carnegieendowment.org/rss/"></outline>
+                <outline title="croaking cassandra" text="croaking cassandra" xmlUrl="https://croakingcassandra.com/feed/" htmlUrl="https://croakingcassandra.com"></outline>
+                <outline title="Mises Wire" text="Mises Wire" xmlUrl="https://mises.org/feed/rss.xml" htmlUrl="https://mises.org/"></outline>
+                <outline title="Opinion Has It" text="Opinion Has It" xmlUrl="https://feeds.acast.com/public/shows/60dc5b7adcda4100133f74c8" htmlUrl="http://www.project-syndicate.org"></outline>
+                <outline title="Slate Star Codex" text="Slate Star Codex" xmlUrl="https://slatestarcodex.com/feed/" htmlUrl="https://slatestarcodex.com"></outline>
+                <outline title="The American Conservative" text="The American Conservative" xmlUrl="https://www.theamericanconservative.com/feed/" htmlUrl="https://www.theamericanconservative.com"></outline>
+                <outline title="The Grumpy Economist" text="The Grumpy Economist" xmlUrl="https://johnhcochrane.blogspot.com/feeds/posts/default" htmlUrl="https://johnhcochrane.blogspot.com/"></outline>
+                <outline title="中国数字时代" text="中国数字时代" xmlUrl="https://chinadigitaltimes.net/chinese/feed" htmlUrl="https://chinadigitaltimes.net/chinese"></outline>
+                <outline title="海德沙龙（HeadSalon）" text="海德沙龙（HeadSalon）" xmlUrl="http://headsalon.org/feed" htmlUrl="http://headsalon.org"></outline>
+            </outline>
+            <outline text="Sailing">
+                <outline title="Blue Water Sailing" text="Blue Water Sailing" xmlUrl="https://www.bwsailing.com/feed/" htmlUrl="https://www.bwsailing.com"></outline>
+                <outline title="Gulf Wanderers" text="Gulf Wanderers" xmlUrl="https://gulfwanderers.wordpress.com/feed/" htmlUrl="https://gulfwanderers.wordpress.com"></outline>
+                <outline title="no-frills-sailing.com" text="no-frills-sailing.com" xmlUrl="https://no-frills-sailing.com/feed/" htmlUrl="http://no-frills-sailing.com"></outline>
+                <outline title="Practical Boat Owner" text="Practical Boat Owner" xmlUrl="https://www.pbo.co.uk/feed" htmlUrl="https://www.pbo.co.uk"></outline>
+                <outline title="Yachting Monthly" text="Yachting Monthly" xmlUrl="https://www.yachtingmonthly.com/feed" htmlUrl="https://www.yachtingmonthly.com"></outline>
+                <outline title="Yachting World" text="Yachting World" xmlUrl="https://www.yachtingworld.com/feed" htmlUrl="https://www.yachtingworld.com"></outline>
+                <outline title="YBW" text="YBW" xmlUrl="https://www.ybw.com/feed" htmlUrl="https://www.ybw.com"></outline>
+            </outline>
+            <outline text="Security">
+                <outline title="Darknet" text="Darknet" xmlUrl="https://www.darknet.org.uk/feed/" htmlUrl="https://www.darknet.org.uk"></outline>
+                <outline title="Dark Reading" text="Dark Reading" xmlUrl="https://www.darkreading.com/rss.xml" htmlUrl="https://www.darkreading.com"></outline>
+                <outline title="Google Online Security Blog" text="Google Online Security Blog" xmlUrl="http://feeds.feedburner.com/GoogleOnlineSecurityBlog" htmlUrl="http://security.googleblog.com/"></outline>
+                <outline title="Krebs on Security" text="Krebs on Security" xmlUrl="https://krebsonsecurity.com/feed/" htmlUrl="https://krebsonsecurity.com"></outline>
+                <outline title="Naked Security" text="Naked Security" xmlUrl="https://nakedsecurity.sophos.com/feed/" htmlUrl="https://nakedsecurity.sophos.com"></outline>
+                <outline title="National Security Agency News" text="National Security Agency News" xmlUrl="https://www.nsa.gov/DesktopModules/ArticleCS/RSS.ashx?ContentType=1&amp;Site=920&amp;max=20" htmlUrl="https://www.nsa.gov"></outline>
+                <outline title="Project Zero" text="Project Zero" xmlUrl="https://googleprojectzero.blogspot.com/feeds/posts/default" htmlUrl="https://googleprojectzero.blogspot.com/"></outline>
+                <outline title="SANS Internet Storm Center, InfoCON: green" text="SANS Internet Storm Center, InfoCON: green" xmlUrl="https://isc.sans.edu/rssfeed.xml" htmlUrl="https://isc.sans.edu"></outline>
+                <outline title="Schneier on Security" text="Schneier on Security" xmlUrl="https://www.schneier.com/feed/atom/" htmlUrl="https://www.schneier.com/blog/"></outline>
+                <outline title="The Register – Security" text="The Register – Security" xmlUrl="https://www.theregister.com/security/headlines.atom" htmlUrl="https://www.theregister.co.uk/security/"></outline>
+            </outline>
+            <outline text="Tech">
+                <outline title="Labs" text="Labs" xmlUrl="https://engineering.atspotify.com/feed/" htmlUrl="https://labs.spotify.com"></outline>
+                <outline title="BitMEX Blog" text="BitMEX Blog" xmlUrl="https://blog.bitmex.com/feed/?lang=en_US" htmlUrl="https://blog.bitmex.com"></outline>
+                <outline title="Bits and pieces" text="Bits and pieces" xmlUrl="https://blog.brunobonacci.com/feed.xml" htmlUrl="http://blog.brunobonacci.com//"></outline>
+                <outline title="Digital Digressions by Stuart Sierra" text="Digital Digressions by Stuart Sierra" xmlUrl="http://feeds2.feedburner.com/StuartSierra" htmlUrl="https://stuartsierra.com"></outline>
+                <outline title="DjangoTricks" text="DjangoTricks" xmlUrl="http://feeds.feedburner.com/djangotricks" htmlUrl="http://djangotricks.blogspot.com/"></outline>
+                <outline title="Eli Bendersky&#39;s website" text="Eli Bendersky&#39;s website" xmlUrl="https://eli.thegreenplace.net/feeds/all.atom.xml" htmlUrl="https://eli.thegreenplace.net/"></outline>
+                <outline title="Inside Clojure" text="Inside Clojure" xmlUrl="https://insideclojure.org/feed.xml" htmlUrl="http://insideclojure.org"></outline>
+                <outline title="Instagram Engineering" text="Instagram Engineering" xmlUrl="https://instagram-engineering.com/feed?gi=c85d9745fdc6" htmlUrl="https://instagram-engineering.com"></outline>
+                <outline title="Jane Street Tech Blog" text="Jane Street Tech Blog" xmlUrl="https://blog.janestreet.com/feed.xml" htmlUrl="https://blog.janestreet.com"></outline>
+                <outline title="Lincoln Loop Blog" text="Lincoln Loop Blog" xmlUrl="https://lincolnloop.com/blog/feed/" htmlUrl="https://lincolnloop.com/blog/"></outline>
+                <outline title="Linux Journal - The Original Magazine of the Linux Community" text="Linux Journal - The Original Magazine of the Linux Community" xmlUrl="https://www.linuxjournal.com/node/feed" htmlUrl="https://www.linuxjournal.com/node/feed"></outline>
+                <outline title="Microsoft Research" text="Microsoft Research" xmlUrl="https://www.microsoft.com/en-us/research/feed/" htmlUrl="https://www.microsoft.com/en-us/research"></outline>
+                <outline title="Netflix TechBlog - Medium" text="Netflix TechBlog - Medium" xmlUrl="https://medium.com/feed/netflix-techblog" htmlUrl="https://netflixtechblog.com?source=rss----2615bd06b42e---4"></outline>
+                <outline title="Redis Labs" text="Redis Labs" xmlUrl="https://redis.com/feed/" htmlUrl="https://redislabs.com"></outline>
+                <outline title="SoundCloud Backstage" text="SoundCloud Backstage" xmlUrl="https://developers.soundcloud.com/blog/blog.rss" htmlUrl="http://backstage.soundcloud.com"></outline>
+                <outline title="Stack Overflow Blog" text="Stack Overflow Blog" xmlUrl="https://stackoverflow.blog/feed/" htmlUrl="https://stackoverflow.blog"></outline>
+                <outline title="The Cloudflare Blog" text="The Cloudflare Blog" xmlUrl="https://blog.cloudflare.com/rss/" htmlUrl="https://blog.cloudflare.com/"></outline>
+                <outline title="The Coinbase Blog - Medium" text="The Coinbase Blog - Medium" xmlUrl="https://blog.coinbase.com/feed?gi=f4157943459d" htmlUrl="https://blog.coinbase.com?source=rss----c114225aeaf7---4"></outline>
+                <outline title="thoughts from the red planet" text="thoughts from the red planet" xmlUrl="https://feeds.feedburner.com/thoughtsfromtheredplanet?format=xml" htmlUrl="http://nathanmarz.com/blog/"></outline>
+                <outline title="Writing an OS in Rust" text="Writing an OS in Rust" xmlUrl="https://os.phil-opp.com/rss.xml" htmlUrl="https://os.phil-opp.com"></outline>
+            </outline>
+            <outline text="foto">
+                <outline title="Flickr Blog" text="Flickr Blog" xmlUrl="https://blog.flickr.net/en/feed/" htmlUrl="https://blog.flickr.net"></outline>
+                <outline title="Leicaphilia" text="Leicaphilia" xmlUrl="http://leicaphilia.com/feed/" htmlUrl="http://leicaphilia.com"></outline>
+                <outline title="MrLeica.com – Leica Blog &amp; Film Camera Reviews" text="MrLeica.com – Leica Blog &amp; Film Camera Reviews" xmlUrl="https://mrleica.com/feed/" htmlUrl="https://mrleica.com"></outline>
+                <outline title="Nate Photographic" text="Nate Photographic" xmlUrl="http://natephotographic.com/feed/" htmlUrl="http://natephotographic.com"></outline>
+                <outline title="Noyia Photography" text="Noyia Photography" xmlUrl="http://noyiaphotography.blogspot.com/feeds/posts/default" htmlUrl="http://noyiaphotography.blogspot.com/"></outline>
+                <outline title="PDN Photo of the Day" text="PDN Photo of the Day" xmlUrl="https://potd.pdnonline.com/feed/" htmlUrl="https://potd.pdnonline.com"></outline>
+                <outline title="phillipreeve.net" text="phillipreeve.net" xmlUrl="https://phillipreeve.net/blog/feed/" htmlUrl="https://phillipreeve.net/blog"></outline>
+                <outline title="Photo Engineering" text="Photo Engineering" xmlUrl="https://fotoeng.wordpress.com/feed/" htmlUrl="https://fotoeng.wordpress.com"></outline>
+                <outline title="Rangefinder Chronicles" text="Rangefinder Chronicles" xmlUrl="http://rangefinderchronicles.blogspot.com/feeds/posts/default" htmlUrl="http://rangefinderchronicles.blogspot.com/"></outline>
+                <outline title="Stories by Taotzu Chang on Medium" text="Stories by Taotzu Chang on Medium" xmlUrl="https://medium.com/feed/@pooldodo" htmlUrl="https://medium.com/@pooldodo"></outline>
+                <outline title="Takashi Yasui" text="Takashi Yasui" xmlUrl="https://takashiyasui.com/rss" htmlUrl="https://takashiyasui.com/"></outline>
+                <outline title="Wilson Lee Photography" text="Wilson Lee Photography" xmlUrl="http://www.wilsonleephoto.com/feeds/posts/default" htmlUrl="http://www.wilsonleephoto.com/"></outline>
+                <outline title="一個人的旅行" text="一個人的旅行" xmlUrl="http://feeds.feedburner.com/blogspot/lscott200" htmlUrl="http://www.lscott200.com/"></outline>
+                <outline title="一起從台灣兩憨的角度看世界" text="一起從台灣兩憨的角度看世界" xmlUrl="https://louissabrina1000313.blogspot.com/feeds/posts/default" htmlUrl="https://louissabrina1000313.blogspot.com/"></outline>
+                <outline title="实用摄影技巧" text="实用摄影技巧" xmlUrl="https://www.fsbus.com/feed/" htmlUrl="http://www.fsbus.com"></outline>
+                <outline title="小狐狸遊世界~Yoshiko的旅行亂拍日記 :: 痞客邦 PIXNET ::" text="小狐狸遊世界~Yoshiko的旅行亂拍日記 :: 痞客邦 PIXNET ::" xmlUrl="http://feed.pixnet.net/blog/posts/rss/yoshiko1021" htmlUrl="http://yoshiko1021.pixnet.net/blog"></outline>
+                <outline title="巷子裡的生活" text="巷子裡的生活" xmlUrl="https://immian.com/feed/" htmlUrl="https://immian.com"></outline>
+                <outline title="旅行途中" text="旅行途中" xmlUrl="https://twrolla.blogspot.com/feeds/posts/default" htmlUrl="https://twrolla.blogspot.com/"></outline>
+                <outline title="胶片的味道 | 胶片的味道" text="胶片的味道 | 胶片的味道" xmlUrl="http://letsfilm.org/feed" htmlUrl="http://letsfilm.org"></outline>
+            </outline>
+            <outline text="數碼推荐">
+                <outline title="Point Hacks NZ" text="Point Hacks NZ" xmlUrl="https://www.pointhacks.co.nz/feed/" htmlUrl="https://www.pointhacks.co.nz"></outline>
+                <outline title="小众软件" text="小众软件" xmlUrl="https://feeds.appinn.com/appinns/" htmlUrl="https://www.appinn.com"></outline>
+            </outline>
+            <outline text="知名博客">
+                <outline title="Beyond the Void" text="Beyond the Void" xmlUrl="https://byvoid.com/zht/feed.xml" htmlUrl="https://www.byvoid.com/"></outline>
+                <outline title="Hi, DIYgod" text="Hi, DIYgod" xmlUrl="https://diygod.me/atom.xml" htmlUrl="https://diygod.me/"></outline>
+                <outline title="Matrix67: My Blog" text="Matrix67: My Blog" xmlUrl="http://www.matrix67.com/blog/feed" htmlUrl="http://www.matrix67.com/blog"></outline>
+                <outline title="Stories by Tienson Qin on Medium" text="Stories by Tienson Qin on Medium" xmlUrl="https://medium.com/feed/@tiensonqin" htmlUrl="https://medium.com/@tiensonqin"></outline>
+                <outline title="The Analog Antiquarian" text="The Analog Antiquarian" xmlUrl="https://analog-antiquarian.net/feed/" htmlUrl="https://analog-antiquarian.net"></outline>
+                <outline title="云风的 BLOG" text="云风的 BLOG" xmlUrl="https://blog.codingnow.com/atom.xml" htmlUrl="https://blog.codingnow.com/"></outline>
+                <outline title="德拉图 Delato" text="德拉图 Delato" xmlUrl="https://dela.to/feed.xml" htmlUrl="http://dela.to/"></outline>
+                <outline title="比目鱼博客：Bimuyu&#39;s Blog" text="比目鱼博客：Bimuyu&#39;s Blog" xmlUrl="https://www.bimuyu.com/blog/rss.xml" htmlUrl="http://www.bimuyu.com/blog/"></outline>
+                <outline title="读写人：书评杂志、书评博客、书评网站、读书资源聚合" text="读写人：书评杂志、书评博客、书评网站、读书资源聚合" xmlUrl="http://www.duxieren.com/duxieren.xml" htmlUrl="http://www.duxieren.com"></outline>
+            </outline>
+        </body>
+    </opml>

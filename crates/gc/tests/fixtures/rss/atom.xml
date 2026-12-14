@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Atom fixture</title>
+  <id>urn:uuid:fixture-atom</id>
+  <updated>2026-12-10T09:00:00Z</updated>
+  <entry>
+    <title>Aurora over the harbour</title>
+    <id>urn:uuid:fixture-atom-1</id>
+    <link href="https://example.com/aurora"/>
+    <updated>2026-12-10T08:00:00Z</updated>
+    <summary>An aurora was visible from the harbour.</summary>
+    <content type="html">&lt;p&gt;The aurora was visible from the harbour just after midnight.&lt;/p&gt;</content>
+  </entry>
+</feed>

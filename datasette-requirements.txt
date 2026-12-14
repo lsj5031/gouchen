@@ -1,0 +1,5 @@
+# Pinned Datasette access layer for gouchen. Off-the-shelf Python, not our code.
+# datasette-mcp 0.4 needs datasette>=1.0a44, so no 0.x Datasette can be used.
+datasette==1.0a48
+datasette-mcp==0.4
+datasette-sqlite-vec==0.1.9

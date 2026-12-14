@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "timestamp": 1796879425809,
+  "feeds": [
+    { "url": "https://example.com/feed", "title": "Example", "id": 1, "lastFetched": 1785892155984 }
+  ],
+  "folders": [],
+  "articles": [
+    {
+      "id": 1, "feedId": 1, "guid": "g1", "title": "Aurora \ud83c",
+      "link": "https://example.com/aurora",
+      "content": "<p>Aurora over 极光</p>", "snippet": "s", "author": "",
+      "isoDate": "2026-01-01T00:00:00.000Z", "receivedDate": 1772744504837,
+      "read": 1, "starred": 0, "words": 3
+    },
+    {
+      "id": 2, "feedId": 1, "guid": "g2", "title": "Second",
+      "link": "https://example.com/second",
+      "content": "", "snippet": "only snippet", "author": "",
+      "isoDate": "2026-01-02T00:00:00.000Z", "receivedDate": 1772744604837,
+      "read": 0, "starred": 1, "words": 0
+    }
+  ],
+  "settings": []
+}

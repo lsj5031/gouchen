@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Fixture feed</title>
+    <link>https://example.com/</link>
+    <description>A recorded response for the RSS connector tests.</description>
+    <item>
+      <title>西区二手镜头价格</title>
+      <link>https://example.com/z-24-200</link>
+      <guid isPermaLink="false">fixture-entry-1</guid>
+      <pubDate>Wed, 10 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Short summary that must not be stored when full text exists.</description>
+      <content:encoded><![CDATA[<p>西区这家店的二手 <b>Z 24-200</b> 报价 1,450 新西兰元。</p><p>成色不错。</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>Summary only entry</title>
+      <link>https://example.com/summary</link>
+      <guid>fixture-entry-2</guid>
+      <pubDate>Tue, 09 Dec 2026 09:00:00 GMT</pubDate>
+      <description>A feed that carries only a summary.</description>
+    </item>
+    <item>
+      <title>Third entry</title>
+      <link>https://example.com/third</link>
+      <guid>fixture-entry-3</guid>
+      <pubDate>Mon, 08 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Third body text for the limit test.</description>
+    </item>
+  </channel>
+</rss>

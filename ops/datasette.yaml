@@ -1,0 +1,79 @@
+# Datasette settings for the live Phase 0 index.
+# Serve read-only:
+#   .venv-datasette/bin/datasette serve --immutable ~/.local/share/corpus/phase0.db \
+#     --config ops/datasette.yaml --host 127.0.0.1 --port 8001
+# datasette-mcp exposes the canned queries below as MCP tools at /-/mcp.
+plugins:
+  datasette-mcp:
+    canned_queries: true
+
+settings:
+  # Slowest legitimate query measured: 0.53 s. 2 s is about 4x that, and it still
+  # stops a runaway join at once.
+  sql_time_limit_ms: 2000
+  # 50 rows keep one JSON page near 1.6 MB instead of 2.8 MB.
+  default_page_size: 50
+  # Facets are off: a suggested facet adds a group-by over the whole text table.
+  default_allow_facet: false
+  suggest_facets: false
+  max_returned_rows: 200
+
+databases:
+  phase0:
+    queries:
+      source_status:
+        title: Source status
+        sql: |-
+          select source, count(*) documents, sum(chars) chars,
+                 min(coalesce(updated,created)) first, max(coalesce(updated,created)) last
+            from documents group by source order by documents desc
+      # The vector arm of `gc query`. The query vector comes in as hex of
+      # the little-endian f32 blob, which `gc query --save-vector` writes.
+      vector_hits:
+        title: Vector hits for a query vector
+        sql: |-
+          select p.doc_key, p.title, p.ordinal, round(v.distance, 4) as distance
+            from (select rowid, distance from passage_vec
+                   where embedding match vec_f32(unhex(:vector_hex)) and k = :k) v
+            join passages p on p.id = v.rowid
+           order by v.distance
+           limit :top
+      # The fused arm: the same RRF (k = 60), one passage per document, and one
+      # newest version per cluster as `gc query`.
+      fused_hits:
+        title: Fused hits (BM25 + vector, RRF)
+        sql: |-
+          with bm25 as (
+            select rowid as id, row_number() over (order by rank) as r
+              from passages_fts where passages_fts match :expr order by rank limit :k
+          ), vec as (
+            select rowid as id, row_number() over (order by distance) as r
+              from passage_vec
+             where embedding match vec_f32(unhex(:vector_hex)) and k = :k
+          ), fused as (
+            select id, sum(1.0 / (60.0 + r)) as score
+              from (select id, r from bm25 union all select id, r from vec)
+             group by id
+          ), best as (
+            select f.id, f.score, p.doc_key
+              from fused f join passages p on p.id = f.id
+          ), dedup as (
+            select doc_key, max(score) as score, min(id) as id from best group by doc_key
+          ), cluster as (
+            select d.doc_key, d.score, d.id,
+                   coalesce(nullif(rtrim(trim(doc.source_url), '/'), ''),
+                            'doc:' || d.doc_key) as cluster
+              from dedup d join documents doc on doc.doc_key = d.doc_key
+          ), newest as (
+            select c.cluster, c.doc_key, c.score, c.id,
+                   row_number() over (
+                     partition by c.cluster
+                     order by (coalesce(doc.updated, doc.created) is null),
+                              coalesce(doc.updated, doc.created) desc, doc.rowid desc) as rn
+              from cluster c join documents doc on doc.doc_key = c.doc_key
+          )
+          select n.doc_key, doc.title, round(n.score, 6) as score
+            from newest n join documents doc on doc.doc_key = n.doc_key
+           where n.rn = 1
+           order by n.score desc, n.id
+           limit :top

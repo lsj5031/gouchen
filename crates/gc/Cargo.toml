@@ -1,0 +1,46 @@
+[package]
+name = "gc"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1.0.105"
+clap = { version = "4.6.10", features = ["derive"] }
+dom_smoothie = "0.20.0"
+feed-rs = "3.1.0"
+# Gzip for the raw page capture. Already in the tree through reqwest's gzip
+# feature, so this adds no crate.
+flate2 = "1"
+ignore = "0.4.35"
+# Local time for the log prefix. Already in the tree through feed-rs, so this
+# adds no crate to the build.
+jiff = "1"
+# Decoding a page for the second (Chinese) reader. Same major as oar-ocr's.
+image = "0.25.6"
+# PP-OCRv6 medium in process, on ONNX Runtime. This is the crate LiteParse's
+# `oar-ocr` feature wraps; `auto-download` fetches the three model files once,
+# sha256-checked, into ~/.oar. The weights are separate files under PaddleOCR's
+# Apache-2.0; ONNX Runtime is MIT.
+oar-ocr = { version = "0.8.1", features = ["auto-download"] }
+# oar-ocr 0.8 builds against the ort 2.0.0-rc.12 API. rc.15 moved it, so the
+# version is pinned; a newer ort does not compile with oar-ocr's core crate.
+ort = "=2.0.0-rc.12"
+pdf-extract = "0.12.1"
+quick-xml = "0.42.0"
+reqwest = { version = "0.13.5", default-features = false, features = ["blocking", "json", "rustls", "gzip"] }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+serde_yaml = "0.9.34"
+sevenz-rust = "0.6.1"
+sha2 = "0.10"
+sqlite-vec = "0.1.9"
+tar = "0.4.46"
+unrar = "0.5.8"
+zip = "9.9.0"
+
+[dev-dependencies]
+# The inbox tests build their own archives.
+flate2 = "1"
+tar = "0.4.46"
+zip = "9.9.0"
