@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+  // Applied before first paint so the theme never flashes
+  const saved = localStorage.getItem('theme');
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+</script>
+<title>钩沉 gouchen — search the archive you already have</title>
+<meta name="description" content="gouchen reads your Joplin notes, Vesper archive and saved posts into one SQLite file on your Mac, and finds the passage you half remember — in English or 中文. Local only, with a Telegram bot and an MCP endpoint.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="ink.css">
+</head>
+<body>
+
+<!-- --------------------------------------------------------------- topbar --- -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">
+      <span class="seal" aria-hidden="true">钩</span>
+      <span class="brand-name">钩沉 <em>gouchen</em></span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#how">How it works</a>
+      <a href="#bot">Bot</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#agents">Agents</a>
+      <a href="#install">Install</a>
+    </nav>
+    <button class="theme-toggle" data-theme-toggle type="button">🌙 Dark</button>
+  </div>
+</header>
+
+<main>
+  <!-- --------------------------------------------------------------- hero --- -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-main">
+        <p class="eyebrow">Local archive search · macOS · one binary</p>
+        <h1>Search everything you saved, by the passage you half remember.</h1>
+        <p class="lede"><span class="han">钩沉</span> — to dredge up what has sunk. gouchen reads your
+          Joplin notes, Vesper archive and saved posts into one SQLite file on your Mac, then answers
+          in English or 中文. <b>The original passage, with where it came from.</b> No cloud, no
+          summary, no paraphrase.</p>
+
+        <form class="search" id="search-form" autocomplete="off">
+          <input class="search-input" id="q" type="search" placeholder="the passage I half remember…" aria-label="Search the sample passages">
+          <button class="search-btn" type="submit">Search</button>
+        </form>
+        <div class="chips" id="chips">
+          <button class="chip" data-q="the diary a village teacher kept for forty years">the diary a village teacher kept for forty years</button>
+          <button class="chip" data-q="为什么 RSS 还没有死">为什么 RSS 还没有死</button>
+          <button class="chip" data-q="the bookshop in Kyoto with the wooden sign">the bookshop in Kyoto with the wooden sign</button>
+          <button class="chip" data-q="coffee that gets better after two weeks">coffee that gets better after two weeks</button>
+        </div>
+        <div class="results" id="results" aria-live="polite"></div>
+        <p class="footnote">Demo: 12 sample passages written for this page, matched by keyword. The real
+          command searches 161,352 passages with embeddings and returns one passage per document.</p>
+      </div>
+
+      <aside class="card" aria-label="The index, measured 2026-12-15">
+        <div class="card-title">The index · measured 2026-12-15</div>
+        <dl class="facts">
+          <div><dt>Documents</dt><dd>15,503</dd></div>
+          <div><dt>Passages</dt><dd>161,352</dd></div>
+          <div><dt>On disk</dt><dd>2.58 GiB</dd></div>
+          <div><dt>Han characters</dt><dd>19.5%</dd></div>
+          <div><dt>hit@1, frozen 20</dt><dd>0.90</dd></div>
+          <div><dt>p50, no reranker</dt><dd>77.1 ms</dd></div>
+        </dl>
+        <div class="card-foot">2001–2026 · 2,048-dim vectors · Nemotron-3.5-Embed-1B · sources vesper 14,655,
+          joplin 844, xpostsaver 4</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ 01 how --- -->
+  <section class="band" id="how">
+    <div class="wrap band-grid">
+      <div class="band-label">
+        <span class="num">01</span>
+        <h2>How it works</h2>
+        <p>An index, two readers, one measured column.</p>
+      </div>
+      <div class="band-body">
+        <div class="steps">
+          <div class="step">
+            <h3>Read what you already kept</h3>
+            <p>Joplin JEX exports, Vesper backup JSON, XPostSaver, plain folders, OPML feed lists.
+               No scraper: the corpus is what you already saved, and a note keeps its identity
+               through renames.</p>
+          </div>
+          <div class="step">
+            <h3>One index, two readers</h3>
+            <p>A trigram FTS5 table finds Chinese and English without a dictionary. A 2,048-dim
+               vector table finds the paraphrase. The two lists are fused by reciprocal rank,
+               with one passage per document.</p>
+          </div>
+          <div class="step">
+            <h3>Ask in your own words</h3>
+            <p><code>gc query "the passage I half remember"</code> prints the passage itself —
+               title, source, URL, date, “passage n of m”. The model only ever embeds your query.</p>
+          </div>
+        </div>
+
+        <div class="quote">
+          <p>“The stored passage itself, with its provenance: title, source, URL, date, passage
+            n of m. Never a paraphrase, never a generated summary. The point of the tool is to put
+            the original in front of you.”</p>
+          <cite>decision journal · 2026-12-10</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------ 02 bot --- -->
+  <section class="band" id="bot">
+    <div class="wrap band-grid">
+      <div class="band-label">
+        <span class="num">02</span>
+        <h2>Ask from your phone</h2>
+        <p>Same binary, same config, buttons only.</p>
+      </div>
+      <div class="band-body">
+        <p class="intro"><code>gc bot</code> answers from Telegram — or takes a photo of a receipt and
+          puts it in the index. A reply shows three passages with their neighbours, and you page
+          through the rest with a tap. No slash commands.</p>
+
+        <div class="chat" role="img" aria-label="A Telegram reply from gc bot: three hits with their neighbours, buttons for full text, paging and cleanup">
+          <div class="chat-head"><span>Telegram · gc bot</span><span>第 1–3 条，共 16 条</span></div>
+          <div class="chat-body">
+            <p class="chat-hit"><b>Ferry_Receipt_2026_04_18</b><span class="cos">cos 0.431</span><br>
+              <span class="mark">▸</span>Booking confirmation … Total paid: $ 38.50 … the hit starts here</p>
+            <p class="chat-hit"><b>Notes on the harbour wall</b><span class="cos">cos 0.402</span><br>
+              … and the passages around it, up to two on each side …</p>
+            <p class="chat-hit"><b>Mooring fees, April–June</b><span class="cos">cos 0.388</span><br>
+              … the seam where two passages overlap is dropped, so the text reads once …</p>
+          </div>
+          <div class="chat-keys">
+            <span class="chat-key">全文 1</span><span class="chat-key">全文 2</span><span class="chat-key">全文 3</span>
+            <span class="chat-key">◀ 上一页</span><span class="chat-key">下一页 ▶</span>
+            <span class="chat-key clean">🧹 清理消息</span>
+          </div>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <h3>Files go in</h3>
+            <p>A PDF, image or DOCX sent to the bot lands in the inbox and is indexed. The public Bot API
+               caps a file at 20 MB; a local Bot API server lifts it to 2 GB.</p>
+          </div>
+          <div class="step">
+            <h3>Neighbours come with a hit</h3>
+            <p>Two passages on each side of the hit, from the same document, joined so the seam reads
+               once. The ▸ marks where the hit begins; <b>全文 N</b> sends the whole file.</p>
+          </div>
+          <div class="step">
+            <h3>Only your chat</h3>
+            <p><code>allowed_chat_ids</code> — a stranger gets one refusal and nothing else. A leftover
+               button pressed from a disallowed chat gets no answer at all.</p>
+          </div>
+        </div>
+
+        <p class="footnote"><strong>This chat is not end-to-end encrypted.</strong> The bot deletes its
+          own turns and your queries after ten minutes by default; a 🧹 button cleans them on the spot.
+          For anything sensitive, use <code>gc</code> in the terminal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------- 03 privacy --- -->
+  <section class="band" id="privacy">
+    <div class="wrap band-grid">
+      <div class="band-label">
+        <span class="num">03</span>
+        <h2>What stays on your Mac</h2>
+        <p>A leak is a bug, not a setting.</p>
+      </div>
+      <div class="band-body">
+        <p class="intro">Local only: the index lives under <code>~/.local/share/corpus/</code>, the model
+          servers answer on loopback, and nothing is uploaded. Where a channel could leak, the rule is
+          “no data leak” — a line that carries a title, a path or a token is a bug, not a setting.</p>
+
+        <div class="briefs">
+          <div class="brief">
+            <div class="brief-verdict kept">Local</div>
+            <div><h3>The corpus never leaves the machine</h3>
+              <p>Files under <code>~/.local/share/corpus/</code>, llama.cpp on 127.0.0.1:8080, Datasette
+                 on 127.0.0.1:8001. No hosted service and no upload of the corpus: a network round trip
+                 would add cost and keep a copy of your notes somewhere else.</p></div>
+          </div>
+          <div class="brief">
+            <div class="brief-verdict kept">Cleaned</div>
+            <div><h3>The bot deletes its own turns</h3>
+              <p>Every message of a turn is recorded by id — chat id, message id, times; no query text,
+                 no document text — and both sides are deleted after 600 seconds by default
+                 (<code>0</code> at once, <code>off</code> to keep). A message past Telegram’s 48-hour
+                 delete window is reported, never retried.</p></div>
+          </div>
+          <div class="brief">
+            <div class="brief-verdict">Scrubbed</div>
+            <div><h3>Logs hold no text</h3>
+              <p>A fetch line keeps the host and the <code>doc_key</code>, never the URL; helper stderr
+                 loses every path and keeps the reason; each log is capped at 5 MB and cut in place.
+                 Counts, exit codes and durations are the vocabulary.</p></div>
+          </div>
+          <div class="brief">
+            <div class="brief-verdict">Mode 600</div>
+            <div><h3>The token lives in one file</h3>
+              <p>Never printed, never in the launchd plist, never read from the environment. Plain
+                 <code>http</code> is allowed only on loopback, because the token travels in the URL.</p></div>
+          </div>
+        </div>
+
+        <div class="quote">
+          <p>“Document text, note text, a note or file name, a page title, query text, a full URL, a token,
+            or a path inside your home or cloud folders.”</p>
+          <cite>the logging rule · what a line must never hold</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -------------------------------------------------------- 04 numbers --- -->
+  <section class="band" id="numbers">
+    <div class="wrap band-grid">
+      <div class="band-label">
+        <span class="num">04</span>
+        <h2>The numbers</h2>
+        <p>Every figure sits next to the SQL that made it.</p>
+      </div>
+      <div class="band-body">
+        <div class="stats">
+          <div class="stat"><div class="stat-value">15,503</div><div class="stat-label">documents, 2001–2026</div></div>
+          <div class="stat"><div class="stat-value">161,352</div><div class="stat-label">passages · 10.4 per document</div></div>
+          <div class="stat"><div class="stat-value">2.58<small> GiB</small></div><div class="stat-label">one SQLite file on disk</div></div>
+          <div class="stat"><div class="stat-value">19.5%</div><div class="stat-label">Han characters — 17,001,612 of 87,090,605</div></div>
+          <div class="stat"><div class="stat-value">0.90</div><div class="stat-label">hit@1 on the frozen 20 questions</div></div>
+          <div class="stat"><div class="stat-value">80%</div><div class="stat-label">cross-language Recall@5, chosen embedding</div></div>
+        </div>
+        <p class="footnote">Measured 2026-12-15 on the live index. Sources: vesper 14,655 documents ·
+          joplin-lite 844 · xpostsaver 4. Same-language Recall@5 60%.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------- 05 measurements --- -->
+  <section class="band" id="measurements">
+    <div class="wrap band-grid">
+      <div class="band-label">
+        <span class="num">05</span>
+        <h2>What the measurements said</h2>
+        <p>Every idea got a number before it got a place in the code. Most were cut.</p>
+      </div>
+      <div class="band-body">
+        <div class="briefs">
+          <div class="brief">
+            <div class="brief-verdict kept">Kept</div>
+            <div><h3>Hybrid search — BM25 plus vectors</h3>
+              <p>On 40 frozen questions the fused list recovered passages BM25 could not. One
+                 passage per document stops the same note taking several slots.</p></div>
+          </div>
+          <div class="brief">
+            <div class="brief-verdict kept">Cut</div>
+            <div><h3>The cross-encoder reranker</h3>
+              <p>It made a Nemotron list worse: cross-language Recall@5 fell from 80% to 55%,
+                 same-language from 60% to 40% — and it cost about 3.8 s a query, 300× the
+                 embedding call. Off by default.</p></div>
+          </div>
+          <div class="brief">
+            <div class="brief-verdict kept">Cut</div>
+            <div><h3>The word-tokenized index</h3>
+              <p><code>unicode61</code> makes a run of Han characters one token, so “水费单”
+                 returned 0 rows where the trigram index found the bills. Chinese hit@1 fell
+                 0.80 → 0.60. Built, measured, reverted.</p></div>
+          </div>
+          <div class="brief">
+            <div class="brief-verdict kept">Kept</div>
+            <div><h3>Four accumulators in the NEON kernel</h3>
+              <p>sqlite-vec’s L2 kernel summed 2,048 floats in one serial chain. One compiler
+                 flag: vector scan 51–57 ms → 22–32 ms, frozen 20 p50 101.3 → 77.1 ms, with no
+                 question changing rank.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ---------------------------------------------------------- 06 agents --- -->
+  <section class="band" id="agents">
+    <div class="wrap band-grid">
+      <div class="band-label">
+        <span class="num">06</span>
+        <h2>Built for an agent to call</h2>
+        <p>Fast enough for every turn, exact, and reachable over MCP.</p>
+      </div>
+      <div class="band-body">
+        <p class="intro"><code>gc query</code> is the read path an agent calls on every turn, so it was
+          made fast and kept exact. sqlite-vec has no ANN index, and an approximation can change the
+          hits and their order — the measured floor was fine, so no recall risk was taken. MCP comes
+          off the shelf via Datasette.</p>
+
+        <div class="terminal"><span class="out"># read-only SQL and vectors over the same file, as MCP tools</span>
+<span class="prompt">$ </span><span class="cmd">.venv-datasette/bin/datasette serve --immutable ~/.local/share/corpus/phase0.db \</span>
+<span class="cmd">    --config ops/datasette.yaml --host 127.0.0.1 --port 8001</span>
+<span class="out"># datasette-mcp exposes the canned queries at /-/mcp:</span>
+<span class="out">#   source_status · vector_hits · fused_hits — RRF k=60, one passage per document</span>
+<span class="out">#   sql_time_limit_ms 2000 · 50 rows a page · 200 rows max · facets off</span></div>
+
+        <div class="briefs">
+          <div class="brief">
+            <div class="brief-verdict kept">77 ms p50</div>
+            <div><h3>Cheap enough for every turn</h3>
+              <p>2.24 s → 0.31 s at k = 5 on the first pass, then 101.3 → 77.1 ms p50 after the NEON
+                 fix; a repeat inside the 300-second answer cache is 0.0 ms. The cache empties itself
+                 through <code>PRAGMA data_version</code> on any commit.</p></div>
+          </div>
+          <div class="brief">
+            <div class="brief-verdict">MCP</div>
+            <div><h3>No server of our own</h3>
+              <p>Datasette with <code>datasette-mcp</code> and <code>datasette-sqlite-vec</code>,
+                 versions pinned in a separate venv: <code>1.0a48</code>, <code>0.4</code>,
+                 <code>0.1.9</code>. The portable SQLite file is the exit if Datasette stops
+                 fitting.</p></div>
+          </div>
+          <div class="brief">
+            <div class="brief-verdict">Exact</div>
+            <div><h3>No approximate index</h3>
+              <p>The vector scan is exact. A faster path would be an approximation, and an
+                 approximation can change the hits and their order; the measured alternatives were
+                 also slower.</p></div>
+          </div>
+          <div class="brief">
+            <div class="brief-verdict">Journal</div>
+            <div><h3>The journal is the agent’s brief</h3>
+              <p>A decision journal records every settled decision — the question, the answer, the reason,
+                 who decided — so an agent reads it before asking, and a question already answered is
+                 not asked again.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- 07 install --- -->
+  <section class="band" id="install">
+    <div class="wrap band-grid">
+      <div class="band-label">
+        <span class="num">07</span>
+        <h2>Install and first search</h2>
+        <p>macOS only — Apple frameworks for images and PDFs, launchd for the schedule.</p>
+      </div>
+      <div class="band-body">
+        <p class="intro">One config file: <code>~/.local/share/corpus/sources.yaml</code>. One binary:
+          <code>gc</code>.</p>
+
+        <div class="terminal"><span class="prompt">$ </span><span class="cmd">git clone https://github.com/lsj5031/gouchen.git &amp;&amp; cd gouchen</span>
+<span class="prompt">$ </span><span class="cmd">cargo build --release --locked</span>
+<span class="out"># start the model server in its own terminal and leave it running</span>
+<span class="prompt">$ </span><span class="cmd">llama-server --model ~/.cache/llama.cpp/models/Nemotron-3.5-Embed-1B-Q8_0.gguf --embeddings --pooling mean --embd-normalize 2 --port 8080</span>
+<span class="out"># read your exports into your own copy, prepare them, then ask</span>
+<span class="prompt">$ </span><span class="cmd">./target/release/gc import</span>
+<span class="prompt">$ </span><span class="cmd">./target/release/gc jobs run</span>
+<span class="prompt">$ </span><span class="cmd">./target/release/gc query "the passage I half remember"</span>
+<span class="hl"> 1. `河边的学校：一位乡村教师四十年的日记` — vesper · 2025-03-11 · passage 5 of 18</span>
+<span class="out">    他从一九七八年开始记，直到去年冬天。日记写在学生的作业本背面……</span></div>
+
+        <p class="footnote">Also <code>gc show &lt;document-key&gt;</code> · <code>gc nightly</code> ·
+          <code>gc folder index</code> · <code>gc rss opml &lt;file&gt;</code> ·
+          <code>gc bot</code>. Ask a question in the
+          <a href="https://github.com/lsj5031/gouchen/issues">issues</a>.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="wrap colophon-in">
+    <a href="https://github.com/lsj5031/gouchen">GitHub</a>
+    <a href="https://github.com/lsj5031/gouchen/issues">Issues</a>
+    <a href="https://github.com/lsj5031/gouchen/blob/main/docs/configuration.md">Configuration</a>
+    <a href="https://github.com/lsj5031/gouchen/blob/main/LICENSE">MIT licence</a>
+    <span class="spacer"></span>
+    <span>Static page, no build step</span>
+    <span class="stamp" aria-hidden="true">钩沉</span>
+  </div>
+</footer>
+
+<script>
+  // --- theme ----------------------------------------------------------------
+  const toggle = document.querySelector('[data-theme-toggle]');
+  const paint = () => {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    toggle.textContent = dark ? '☀️ Light' : '🌙 Dark';
+  };
+  toggle.addEventListener('click', () => {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    paint();
+  });
+  paint();
+
+  // --- sample passages for the demo (written for this page) -----------------
+  const DOCS = [
+    { title: '河边的学校：一位乡村教师四十年的日记', source: 'vesper', date: '2025-03-11', pos: '5 of 18',
+      body: '他从一九七八年开始记，直到去年冬天。日记写在学生的作业本背面，一年一本，一共四十三本。学校撤并那天，他把它们装进两个纸箱，骑了六公里山路……',
+      tags: 'diary teacher village school forty years 日记 乡村 教师 学校 四十年 纸箱' },
+    { title: 'A Bookshop That Only Sells Books About Rivers', source: 'vesper', date: '2025-07-19', pos: '2 of 9',
+      body: 'The sign is hand-painted in Chinese, and the owner keeps a row of chairs by the window for people who just want to sit and read.',
+      tags: 'bookshop bookstore kyoto wooden sign river chairs 书店 京都 招牌 木头' },
+    { title: '京都的读书笔记：一间只卖环境书的小店', source: 'joplin', date: '2026-04-03', pos: '1 of 3',
+      body: '下午去了鸭川边那家小店，木头招牌写得很随意。老板说椅子是给只看不买的人准备的。买了本王尔德的旧版，回来在电车上读了一路。',
+      tags: 'kyoto bookshop wooden sign 京都 书店 招牌 木头 鸭川 王尔德 笔记' },
+    { title: 'Why RSS Is Still Alive', source: 'vesper', date: '2025-11-20', pos: '4 of 16',
+      body: 'Feeds are the last place where the reader chooses the order and the editor cannot whisper. No algorithm, no infinite scroll.',
+      tags: 'rss feeds reader subscribe 订阅 算法 阅读器 死 活' },
+    { title: '为什么 RSS 还没有死', source: 'vesper', date: '2025-11-22', pos: '3 of 14',
+      body: '订阅器是最后一块由读者自己决定顺序的地方。没有推荐算法，没有无限滚动，没有谁想让你多待一会儿。',
+      tags: 'rss 订阅 算法 阅读器 还没有死 活' },
+    { title: 'The Case Against Coffee Freshness', source: 'vesper', date: '2026-02-08', pos: '6 of 15',
+      body: 'Coffee goes stale in days, but it also gets worse before it gets better: the acids you taste in a fresh roast mellow out over the first two weeks.',
+      tags: 'coffee stale acid roast beans 咖啡 酸 新鲜 咖啡豆' },
+    { title: '咖啡豆别放冰箱：一个我固执了十年的习惯', source: 'joplin', date: '2026-01-21', pos: '2 of 6',
+      body: '冰箱里的水汽会让豆子结块，磨出来直接从刀盘里喷出来。后来读到一篇说酸度会在两周内变柔和，才知道我一直喝得太新鲜。',
+      tags: 'coffee fridge beans acid 咖啡 咖啡豆 酸 冰箱 新鲜' },
+    { title: 'The Night Train to Tromsø', source: 'vesper', date: '2025-02-14', pos: '3 of 12',
+      body: 'The berths are narrow, the heating is loud, and somewhere after two in the morning, the corridor becomes a conversation.',
+      tags: 'train night sleeper norway tromsø travel 火车 夜车 卧铺 挪威 旅行' },
+    { title: '那个小城的图书馆把旧照片扫描了两万张', source: 'vesper', date: '2025-10-05', pos: '2 of 11',
+      body: '馆员用了三年，把镇上每一张能找到的旧照片编了号：谁家结婚、谁家盖房、第一辆汽车进镇那天。',
+      tags: 'library old photos archive town 图书馆 旧照片 扫描 小城' },
+    { title: 'A Quiet Riot: the library that digitized its town', source: 'vesper', date: '2025-10-09', pos: '4 of 13',
+      body: 'Every photograph they could find, numbered: a wedding, a house going up, the first car that ever drove into town.',
+      tags: 'library old photos archive town 图书馆 旧照片 扫描' },
+    { title: '周六的菜市场', source: 'joplin', date: '2026-05-30', pos: '1 of 4',
+      body: '周六七点去，摊位前排队的人都是附近的。菜比超市便宜一半，但要自带袋子。',
+      tags: 'farmers market saturday vegetables 菜市场 买菜 周六' },
+    { title: 'How I Learned to Stop Worrying About the Printer', source: 'vesper', date: '2024-08-30', pos: '8 of 20',
+      body: 'It jammed every time I actually needed it, and never once when I tested it the night before.',
+      tags: 'printer jam fix 打印机 修理' }
+  ];
+
+  const STOP = new Set(['the','a','an','of','to','in','on','about','and','or','is','was','for','my','i','it','that','this','with']);
+  const $results = document.getElementById('results');
+  const $q = document.getElementById('q');
+
+  const escapeHtml = (s) => s.replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  // Tokenise: latin words, plus Han bigrams so a Chinese phrase can match
+  function tokenise(text) {
+    const out = [];
+    for (const raw of text.toLowerCase().split(/\s+/)) {
+      if (!raw) continue;
+      if (/[\u4e00-\u9fff]/.test(raw)) {
+        const han = raw.replace(/[^\u4e00-\u9fff]/g, '');
+        for (let i = 0; i + 1 < han.length; i++) out.push(han.slice(i, i + 2));
+        if (han.length === 1) out.push(han);
+      } else if (!STOP.has(raw) && raw.length > 1) {
+        out.push(raw);
+      }
+    }
+    return out;
+  }
+
+  function search(query) {
+    const tokens = tokenise(query);
+    if (!tokens.length) return [];
+    return DOCS
+      .map((doc) => {
+        const head = (doc.title + ' ' + doc.tags).toLowerCase();
+        const body = doc.body.toLowerCase();
+        let score = 0;
+        for (const t of tokens) {
+          // A hit in the title or tags is worth three times one in the body,
+          // so a stray word like "after two" cannot pull in an unrelated note.
+          if (head.includes(t)) score += 3;
+          else if (body.includes(t)) score += 1;
+        }
+        return { doc, score };
+      })
+      .filter((r) => r.score >= 3)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 4);
+  }
+
+  function render(query) {
+    const q = query.trim();
+    if (!q) {
+      $results.innerHTML = '<div class="result-empty">Type a passage you half remember, or pick one of the queries above.</div>';
+      return;
+    }
+
+    const hits = search(q);
+
+    if (!hits.length) {
+      $results.innerHTML = '<div class="result-empty">Nothing matches in this demo. The real list would say the same plainly rather than guess.</div>';
+      return;
+    }
+
+    $results.innerHTML = hits.map(({ doc }, i) => `
+      <div class="result">
+        <p class="result-provenance"><span class="result-rank">${String(i + 1).padStart(2)}</span> <b>${escapeHtml(doc.title)}</b> — ${doc.source} · ${doc.date} · passage ${doc.pos}</p>
+        <p class="result-body">${escapeHtml(doc.body)}</p>
+      </div>`).join('');
+  }
+
+  document.getElementById('search-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    render($q.value);
+  });
+  $q.addEventListener('input', () => render($q.value));
+  document.getElementById('chips').addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip');
+    if (!btn) return;
+    $q.value = btn.dataset.q;
+    render($q.value);
+  });
+
+  $q.value = 'the diary a village teacher kept for forty years';
+  render($q.value);
+</script>
+</body>
+</html>
