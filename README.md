@@ -4,6 +4,10 @@ Search all your saved notes, X posts, RSS articles, folders and web pages from
 one command. You can describe the passage you half remember, in English or in
 Chinese, and each hit shows the note or article it came from.
 
+There is a one-page overview at
+[lsj5031.github.io/gouchen](https://lsj5031.github.io/gouchen/): a sample
+search, the Telegram bot, and what stays on your Mac.
+
 ## What you need
 
 gouchen runs on macOS only. The image and PDF readers use Apple frameworks, and
