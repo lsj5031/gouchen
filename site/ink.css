@@ -492,6 +492,7 @@ p code, li code, td code { white-space: nowrap; }
 }
 
 .brief-verdict.kept { color: var(--accent); }
+.brief-verdict.cut { color: var(--ink-muted); }
 
 .brief h3 {
   margin: 0 0 var(--space-1);
