@@ -10,6 +10,14 @@
 </script>
 <title>钩沉 gouchen — search the archive you already have</title>
 <meta name="description" content="gouchen reads your Joplin notes, Vesper archive and saved posts into one SQLite file on your Mac, and finds the passage you half remember — in English or 中文. Local only, with a Telegram bot and an MCP endpoint.">
+<meta name="theme-color" content="#faf8f3">
+<link rel="canonical" href="https://lsj5031.github.io/gouchen/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:title" content="钩沉 gouchen — search the archive you already have">
+<meta property="og:description" content="Search your saved notes, posts and feeds from one SQLite file on your Mac, in English or 中文. Local only.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lsj5031.github.io/gouchen/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
@@ -31,7 +39,7 @@
       <a href="#agents">Agents</a>
       <a href="#install">Install</a>
     </nav>
-    <button class="theme-toggle" data-theme-toggle type="button">🌙 Dark</button>
+    <button class="theme-toggle" data-theme-toggle type="button" aria-pressed="false">🌙 Dark</button>
   </div>
 </header>
 
@@ -130,7 +138,7 @@
           puts it in the index. A reply shows three passages with their neighbours, and you page
           through the rest with a tap. No slash commands.</p>
 
-        <div class="chat" role="img" aria-label="A Telegram reply from gc bot: three hits with their neighbours, buttons for full text, paging and cleanup">
+        <div class="chat" role="group" aria-label="A Telegram reply from gc bot: three hits with their neighbours, buttons for full text, paging and cleanup">
           <div class="chat-head"><span>Telegram · gc bot</span><span>第 1–3 条，共 16 条</span></div>
           <div class="chat-body">
             <p class="chat-hit"><b>Ferry_Receipt_2026_04_18</b><span class="cos">cos 0.431</span><br>
@@ -265,14 +273,14 @@
                  passage per document stops the same note taking several slots.</p></div>
           </div>
           <div class="brief">
-            <div class="brief-verdict kept">Cut</div>
+            <div class="brief-verdict cut">Cut</div>
             <div><h3>The cross-encoder reranker</h3>
               <p>It made a Nemotron list worse: cross-language Recall@5 fell from 80% to 55%,
                  same-language from 60% to 40% — and it cost about 3.8 s a query, 300× the
                  embedding call. Off by default.</p></div>
           </div>
           <div class="brief">
-            <div class="brief-verdict kept">Cut</div>
+            <div class="brief-verdict cut">Cut</div>
             <div><h3>The word-tokenized index</h3>
               <p><code>unicode61</code> makes a run of Han characters one token, so “水费单”
                  returned 0 rows where the trigram index found the bills. Chinese hit@1 fell
@@ -396,6 +404,7 @@
   const paint = () => {
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     toggle.textContent = dark ? '☀️ Light' : '🌙 Dark';
+    toggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
   };
   toggle.addEventListener('click', () => {
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
