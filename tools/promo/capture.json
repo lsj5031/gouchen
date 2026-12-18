@@ -1,0 +1,158 @@
+{
+  "model": "gemma",
+  "notes": 12,
+  "commands": {
+    "import": {
+      "argv": [
+        "gc",
+        "import"
+      ],
+      "lines": [
+        "gc import",
+        "config:    C:\\Users\\lsj50\\AppData\\Local\\Temp\\gouchen-promo-capture\\home\\.local/share/corpus/sources.yaml",
+        "database:  C:\\Users\\lsj50\\AppData\\Local\\Temp\\gouchen-promo-capture\\home\\.local/share/corpus/phase0.db (gemma template, 768 dimensions)",
+        "embedding: deferred; run `gc jobs run` to embed the queued passages",
+        "ocr caps:  max_image_bytes 26214400 (25 MB), max_images_per_note 50, max_text_per_image 20000",
+        "           ocr.max_image_bytes, ocr.max_images_per_note, ocr.max_text_per_image are not in the config, so their defaults are in use",
+        "",
+        "source `joplin`: markdown export, found",
+        "  items skipped: notebook 1",
+        "  notes scanned: 12",
+        "  notes new:     12",
+        "  notes changed: 0",
+        "  notes unchanged: 0",
+        "  notes deleted: 0",
+        "  jobs queued:   12",
+        "  page fetches queued: 0",
+        "",
+        "files read: 1, files skipped: 0",
+        "notes scanned: 12, new: 12, changed: 0, unchanged: 0, deleted: 0",
+        "jobs queued: 12",
+        "pictures read: 0, skipped: 0 (over max_images_per_note 0, over max_image_bytes 0, over max_text_per_image 0)",
+        "page fetches queued: 0 (auto_queue off, fetches stay manual)",
+        "parents: 0 in 0 documents, 0 passages"
+      ]
+    },
+    "jobs": {
+      "argv": [
+        "gc",
+        "jobs",
+        "run",
+        "--model",
+        "gemma"
+      ],
+      "lines": [
+        "gc jobs run",
+        "database:  C:\\Users\\lsj50\\AppData\\Local\\Temp\\gouchen-promo-capture\\home\\.local/share/corpus/phase0.db (gemma template, 768 dimensions)",
+        "embedding: http://127.0.0.1:8080 as `gemma`",
+        "cap:       no cap",
+        "",
+        "job 1 joplin:n01: 1 passages embedded",
+        "job 2 joplin:n02: 1 passages embedded",
+        "job 3 joplin:n03: 1 passages embedded",
+        "job 4 joplin:n04: 1 passages embedded",
+        "job 5 joplin:n05: 1 passages embedded",
+        "job 6 joplin:n06: 1 passages embedded",
+        "job 7 joplin:n07: 1 passages embedded",
+        "job 8 joplin:n08: 1 passages embedded",
+        "job 9 joplin:n09: 1 passages embedded",
+        "job 10 joplin:n10: 1 passages embedded",
+        "job 11 joplin:n11: 1 passages embedded",
+        "job 12 joplin:n12: 1 passages embedded",
+        "",
+        "handled: 12 of no cap (done: 12, empty: 0, errors: 0)",
+        "queue:   0 pending, 0 running, 12 done, 0 failed"
+      ]
+    },
+    "query_en": {
+      "argv": [
+        "gc",
+        "query",
+        "coffee that gets better after two weeks",
+        "--top",
+        "2",
+        "--model",
+        "gemma"
+      ],
+      "lines": [
+        "query: coffee that gets better after two weeks",
+        "",
+        "BM25 only (trigram, passages)",
+        "  1. `The Case Against Coffee Freshness` — joplin · no URL · 2026-02-08 · passage 1 of 1 · bm25 -11.38",
+        "     Coffee goes stale in days, but the acids you taste in a fresh roast mellow out over the first two weeks.…",
+        "  2. `A Quiet Riot: the library that digitized its town` — joplin · no URL · 2025-10-09 · passage 1 of 1 · bm25 -3.58",
+        "     Every photograph they could find, numbered: a wedding, a house going up, the first car that ever drove into town.…",
+        "",
+        "Vector only (768 dims)",
+        "  1. `The Case Against Coffee Freshness` — joplin · no URL · 2026-02-08 · passage 1 of 1 · cos 0.761",
+        "     Coffee goes stale in days, but the acids you taste in a fresh roast mellow out over the first two weeks.…",
+        "  2. `咖啡豆别放冰箱：一个我固执了十年的习惯` — joplin · no URL · 2026-01-21 · passage 1 of 1 · cos 0.691",
+        "     冰箱里的水汽会让豆子结块，磨出来直接从刀盘里喷出来。 后来读到一篇说酸度会在两周内变柔和，才知道我一直喝得太新鲜。现在买回来的豆子都要在架子上放十天。",
+        "",
+        "Fused (RRF)",
+        "  1. `The Case Against Coffee Freshness` — joplin · no URL · 2026-02-08 · passage 1 of 1",
+        "     Coffee goes stale in days, but the acids you taste in a fresh roast mellow out over the first two weeks.…",
+        "  2. `How I Learned to Stop Worrying About the Printer` — joplin · no URL · 2024-08-30 · passage 1 of 1",
+        "     It jammed every time I actually needed it, and never once when I tested it the night before.…",
+        "",
+        "duplicate document slots in the raw fused top 5: 0",
+        "versions: newest of each cluster; older matches replaced by a newer version: 0"
+      ]
+    },
+    "query_zh": {
+      "argv": [
+        "gc",
+        "query",
+        "一位乡村教师记了四十年的日记",
+        "--top",
+        "2",
+        "--model",
+        "gemma"
+      ],
+      "lines": [
+        "query: 一位乡村教师记了四十年的日记",
+        "",
+        "BM25 only (trigram, passages)",
+        "  1. `河边的学校：一位乡村教师四十年的日记` — joplin · no URL · 2025-03-11 · passage 1 of 1 · bm25 -9.25",
+        "     他从一九七八年开始记，直到去年冬天。日记写在学生的作业本背面，一年一本，一共四十三本。 学校撤并那天，他把它们装进两个纸箱，骑了六公里山路，寄给了县里的档案馆。 档案馆的人问他为什么记得这么细。他说，山里没有报纸，孩子哪天没来，家里出了什么事，总要有人写下来。",
+        "",
+        "Vector only (768 dims)",
+        "  1. `河边的学校：一位乡村教师四十年的日记` — joplin · no URL · 2025-03-11 · passage 1 of 1 · cos 0.839",
+        "     他从一九七八年开始记，直到去年冬天。日记写在学生的作业本背面，一年一本，一共四十三本。 学校撤并那天，他把它们装进两个纸箱，骑了六公里山路，寄给了县里的档案馆。 档案馆的人问他为什么记得这么细。他说，山里没有报纸，孩子哪天没来，家里出了什么事，总要有人写下来。",
+        "  2. `那个小城的图书馆把旧照片扫描了两万张` — joplin · no URL · 2025-10-05 · passage 1 of 1 · cos 0.663",
+        "     馆员用了三年，把镇上每一张能找到的旧照片编了号：谁家结婚、谁家盖房、第一辆汽车进镇那天。 扫描仪是二手的，夜里不关。照片背面的人名也一起录进了数据库，现在搜一个姓氏就能看见半个镇子的历史。",
+        "",
+        "Fused (RRF)",
+        "  1. `河边的学校：一位乡村教师四十年的日记` — joplin · no URL · 2025-03-11 · passage 1 of 1",
+        "     他从一九七八年开始记，直到去年冬天。日记写在学生的作业本背面，一年一本，一共四十三本。 学校撤并那天，他把它们装进两个纸箱，骑了六公里山路，寄给了县里的档案馆。 档案馆的人问他为什么记得这么细。他说，山里没有报纸，孩子哪天没来，家里出了什么事，总要有人写下来。",
+        "  2. `那个小城的图书馆把旧照片扫描了两万张` — joplin · no URL · 2025-10-05 · passage 1 of 1",
+        "     馆员用了三年，把镇上每一张能找到的旧照片编了号：谁家结婚、谁家盖房、第一辆汽车进镇那天。 扫描仪是二手的，夜里不关。照片背面的人名也一起录进了数据库，现在搜一个姓氏就能看见半个镇子的历史。",
+        "",
+        "duplicate document slots in the raw fused top 5: 0",
+        "versions: newest of each cluster; older matches replaced by a newer version: 0"
+      ]
+    },
+    "show": {
+      "argv": [
+        "gc",
+        "show",
+        "joplin:n01"
+      ],
+      "lines": [
+        "key:      joplin:n01",
+        "title:    河边的学校：一位乡村教师四十年的日记",
+        "source:   joplin-lite",
+        "path:     n01",
+        "date:     2025-03-11",
+        "passages: 1",
+        "chars:    132",
+        "",
+        "他从一九七八年开始记，直到去年冬天。日记写在学生的作业本背面，一年一本，一共四十三本。",
+        "",
+        "学校撤并那天，他把它们装进两个纸箱，骑了六公里山路，寄给了县里的档案馆。",
+        "",
+        "档案馆的人问他为什么记得这么细。他说，山里没有报纸，孩子哪天没来，家里出了什么事，总要有人写下来。"
+      ]
+    }
+  }
+}

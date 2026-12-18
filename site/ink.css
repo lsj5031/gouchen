@@ -416,6 +416,44 @@ p code, li code, td code { white-space: nowrap; }
   .band-grid { grid-template-columns: 1fr; gap: var(--space-5); padding-block: var(--space-7); }
 }
 
+/* ------------------------------------------------------------------ film -- */
+.film {
+  margin: 0;
+  max-width: 920px;
+}
+
+.film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--code-bg);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-img);
+}
+
+.film figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-3);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.film-links {
+  display: inline-flex;
+  gap: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.film-links a { text-decoration: none; }
+.film-links a:hover { color: var(--accent); }
+
 /* ----------------------------------------------------------------- steps -- */
 .steps {
   display: grid;

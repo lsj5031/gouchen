@@ -1,17 +1,24 @@
 # 钩沉 (gouchen)
 
-Search all your saved notes, X posts, RSS articles, folders and web pages from
-one command. You can describe the passage you half remember, in English or in
-Chinese, and each hit shows the note or article it came from.
+Search everything you saved — Joplin notes, Vesper archive, RSS articles, saved
+posts, folders and web pages — from one command. Describe the passage you half
+remember, in English or 中文, and get the original passage back with its title,
+source and date.
+
+[![Watch the gouchen promo](site/assets/video/gouchen-promo-poster.png)](site/assets/video/gouchen-promo.mp4)
+
+A 35-second tour, recorded from real `gc` output on a small demo note
+collection. Other formats: [MP4](site/assets/video/gouchen-promo.mp4) ·
+[WebM](site/assets/video/gouchen-promo.webm) ·
+[poster PNG](site/assets/video/gouchen-promo-poster.png).
 
 There is a one-page overview at
-[lsj5031.github.io/gouchen](https://lsj5031.github.io/gouchen/): a sample
-search, the Telegram bot, and what stays on your Mac.
+[lsj5031.github.io/gouchen](https://lsj5031.github.io/gouchen/): the same
+video, a sample search, the Telegram bot, and what stays on your Mac.
 
-## What you need
+## First search
 
-gouchen runs on macOS only. The image and PDF readers use Apple frameworks, and
-the background schedule uses launchd, so there is no Windows or Linux version.
+gouchen runs on macOS. You need:
 
 - **macOS with the Xcode command line tools** — `xcode-select --install`.
 - **Rust 1.95 or newer** — `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`.
@@ -21,8 +28,6 @@ the background schedule uses launchd, so there is no Windows or Linux version.
   `~/.cache/llama.cpp/models/Nemotron-3.5-Embed-1B-Q8_0.gguf`.
 
 SQLite is built into the program, so you install nothing for it.
-
-## Install and first search
 
 1. Build it:
 
@@ -79,6 +84,9 @@ SQLite is built into the program, so you install nothing for it.
    ./target/release/gc show <document-key>
    ```
 
+Your notes stay on your Mac: the index lives in `~/.local/share/corpus/` and
+the model server answers only on `127.0.0.1`.
+
 ## Commands you will use
 
 | Command | What it does |
@@ -88,7 +96,7 @@ SQLite is built into the program, so you install nothing for it.
 | `gc show <key>` | Print one document whole, with where it came from. |
 | `gc folder index` | Add the folders listed in the config. |
 | `gc rss opml <file>` | Import your feed list from an OPML file. |
-| `gc nightly` | Run the refresh for feeds, exports, folders and search data. |
+| `gc nightly` | Refresh feeds, exports, folders and search data. |
 | `gc schedule server install` | Keep the model server running after a reboot (macOS). |
 
 ## Configuration and help
